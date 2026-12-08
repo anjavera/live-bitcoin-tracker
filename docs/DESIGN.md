@@ -24,7 +24,7 @@ daily market started is 2026-11-01; the 25-hour day and the `2200z` naming are c
 
 ## Price source
 
-Polymarket settles every window of all three frames on **CF Benchmarks' Bitcoin Real-Time Index (BRTI)**: at each of the two
+Polymarket settles every window of all four frames on **CF Benchmarks' Bitcoin Real-Time Index (BRTI)**: at each of the two
 boundaries the official value is the simple average of the 60 BRTI prices in the last minute before it, rounded to 2
 decimals. The result is Up if close >= open. (This is stated in each market's rules text. A single index tick can therefore
 disagree with the settled result when the move is small; the app only ever colours settled windows from Polymarket's own
@@ -92,9 +92,9 @@ The look follows Polymarket's public event page (dark background, green Up and r
 the 24-hour history and has no trading. It copies only the general style and colours, not the logo, name or
 artwork.
 
-- **Chart:** the live window (15 minutes, an hour or a day) on the X axis, price line, dashed price-to-beat line, orange dot for the
+- **Chart:** the live window (5 minutes, 15 minutes, an hour or a day) on the X axis, price line, dashed price-to-beat line, orange dot for the
   latest price, and a faint blue (above) or orange (below) fill. Index history for the elapsed part of the window
-  is fetched once per window (1-second candles for 15 minutes, 5-second for the hour, 1-minute for the day), then extended from the live poll.
+  is fetched once per window (1-second candles for 5 and 15 minutes, 5-second for the hour, 1-minute for the day), then extended from the live poll.
 - **Countdown:** large `mm:ss` with a ring coin whose arc shows elapsed time and the current lean.
 - **Odds:** Up/Down as percent and cents, a split probability bar, and the spread.
 - **Keys:** `1` `2` `3` switch tabs (the last tab is remembered), `Ctrl+Q` quit, `v` table/strip, `r` refresh. The View menu has a local-time option and always-on-top.
@@ -110,7 +110,7 @@ artwork.
 
 ## Testing
 
-Plain pytest covers colour-band boundaries, slug and window generation for all three frames across hour, day and daylight-saving boundaries, the proxy
+Plain pytest covers colour-band boundaries, slug and window generation for all four frames across hour, day and daylight-saving boundaries, the proxy
 composite, the Up/Down rule, the controller, chart series and the table view-model with fake data sources and an
 injected clock. Widget tests run with `QT_QPA_PLATFORM=offscreen`.
 

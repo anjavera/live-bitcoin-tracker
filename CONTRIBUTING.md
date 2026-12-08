@@ -3,7 +3,7 @@
 Thanks for helping. This is a small, read-only project, so the rules are short.
 
 ## What fits this project
-- **In scope:** showing Polymarket US's Bitcoin Up or Down markets (15 minute, hourly, daily) clearly and accurately; fixing bugs; making the apps
+- **In scope:** showing Polymarket US's Bitcoin Up or Down markets (5 minute, 15 minute, hourly, daily) clearly and accurately; fixing bugs; making the apps
   work well on Linux, Windows and macOS; accessibility; documentation; tests.
 - **Out of scope:** anything that places, changes or cancels orders, handles money, or gives trading advice or signals. The project is
   deliberately read-only. Proposals for that will be declined, however good the idea.
@@ -25,7 +25,7 @@ To report a **security problem**, do not open a public issue: see [SECURITY.md](
 5. Add or update tests for what you change: new behaviour comes with a test that fails without it.
 6. Keep the change focused, and explain **why** in the pull request, not only what.
 
-Design notes and the reasoning behind choices are in [`docs/DESIGN.md`](docs/DESIGN.md); the three time frames live in
+Design notes and the reasoning behind choices are in [`docs/DESIGN.md`](docs/DESIGN.md); the four time frames live in
 `src/live_bitcoin_tracker/timeframes.py`. Never commit API keys, `.env` files, or anything personal.
 
 ## Pull request checklist

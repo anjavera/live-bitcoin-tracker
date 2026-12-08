@@ -1,6 +1,6 @@
 """Weekly check that Polymarket's public API still looks the way the app expects.
 
-For each frame (15 min, hourly, daily) it fetches the last finished window and the live order book through the
+For each frame (5 min, 15 min, hourly, daily) it fetches the last finished window and the live order book through the
 app's own code, so a renamed or missing field fails here before it breaks the widget. Needs no API keys.
 Exit status 0 = all good, 1 = something changed (the failures are printed, one per line).
 """

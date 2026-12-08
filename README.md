@@ -14,6 +14,7 @@ A live tracker for Polymarket US's **"Bitcoin Up or Down"** markets, in four tim
 Each tab has the same design: the live price against the price to beat, a countdown, the odds, and a colour-coded
 history table (result green/red, change in dollars blue/orange). Switch tabs with the buttons or the **1**, **2**, **3**, **4** keys.
 
+![5 minute tab](docs/screenshots/5m.png)
 ![15 minute tab](docs/screenshots/15m.png)
 ![Hourly tab](docs/screenshots/1h.png)
 ![Daily tab](docs/screenshots/1d.png)
@@ -21,7 +22,7 @@ history table (result green/red, change in dollars blue/orange). Switch tabs wit
 > **Unofficial.** Not affiliated with, endorsed by, or connected to Polymarket or CF Benchmarks.
 > Read-only market data. Nothing here places orders, and nothing here is financial advice.
 
-**Status (v0.1.0):** **Linux and Windows are tested**: the Windows build was built, tested (423 tests) and run with live data on a
+**Status (v0.2.0):** **Linux and Windows are tested**: the Windows build was built, tested (423 tests) and run with live data on a
 Windows Server 2022 machine, and Linux is used daily. **macOS is built and checked by automated tests, but is visually untested**:
 nobody has looked at it on a real Mac yet. Design notes: [`docs/DESIGN.md`](docs/DESIGN.md).
 
@@ -61,7 +62,7 @@ signing for open-source projects (see [Code signing policy](#code-signing-policy
 the files are built automatically from this repository by the public release workflow. If something does not work on your
 system, please [open an issue](../../issues) with what you saw.
 
-**Using the app:** keys **1 / 2 / 3** switch tabs, **v** table/strip, **r** reloads, **Ctrl+Q** quits. The **View** menu has a local-time
+**Using the app:** keys **1 / 2 / 3 / 4** switch tabs, **v** table/strip, **r** reloads, **Ctrl+Q** quits. The **View** menu has a local-time
 option and always-on-top.
 
 The look is modelled on Polymarket's own market page (dark theme, green Up / red Down). The live price comes from

@@ -35,7 +35,7 @@ def draw(out: Path) -> None:
     text(520, 150, 740, 90, "Live Bitcoin Tracker", 62, TEXT, bold=True)
     text(520, 245, 700, 50, "Polymarket US: Bitcoin Up or Down", 34, MUTED)
     x = 520
-    for label in ("15 min", "Hourly", "Daily"):  # the three tabs
+    for label in ("5 min", "15 min", "Hourly", "Daily"):  # the four tabs
         w = 40 + len(label) * 22
         p.setBrush(QColor(CARD))
         p.setPen(Qt.PenStyle.NoPen)
@@ -43,7 +43,7 @@ def draw(out: Path) -> None:
         text(x, 335, w, 64, label, 28, TEXT, bold=True, align=Qt.AlignmentFlag.AlignHCenter)
         x += w + 18
     p.setPen(QPen(QColor(ORANGE), 4))
-    p.drawLine(520, 438, 1120, 438)
+    p.drawLine(520, 438, 1218, 438)
     text(520, 455, 700, 90, "Live price, odds, countdown and colour-coded history\nfor the last 24 hours and the last 30 days", 26, MUTED)
     p.end()
     image.save(str(out))
