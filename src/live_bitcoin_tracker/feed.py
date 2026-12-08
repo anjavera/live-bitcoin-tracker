@@ -6,6 +6,7 @@ authenticated WebSocket (push updates) and is used automatically when the user h
 
 import asyncio
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 from polymarket_us.errors import NotFoundError
@@ -15,6 +16,10 @@ from live_bitcoin_tracker.client import load_credentials
 from live_bitcoin_tracker.model import LiveTick
 from live_bitcoin_tracker.timeframes import FIFTEEN_MIN, Timeframe
 from live_bitcoin_tracker.windows import window_slugs
+
+# Our own pool instead of asyncio.to_thread: Homebrew's Python 3.15.2 on macOS fails inside asyncio's default-executor
+# setup ("TypeError: 'lazy_import' object is not callable"), which would leave the live feed without any price.
+_POOL = ThreadPoolExecutor(max_workers=4, thread_name_prefix="feed")
 
 POLL_EVERY = 2.0  # seconds between price polls
 MAX_BACKOFF = 60
@@ -135,7 +140,7 @@ class PollingFeed:
         missing = None
         for parse, fetch, _ in attempts:
             try:
-                return parse(await asyncio.to_thread(fetch, slug))
+                return parse(await asyncio.get_running_loop().run_in_executor(_POOL, fetch, slug))
             except (NotFoundError, NoQuote) as e:  # not published yet: try the next, lighter source
                 missing = missing or e
         raise missing

@@ -10,6 +10,8 @@ jobs:
   test:
     name: tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    env:
+      UV_PYTHON: "3.14"  # the macOS runner's Homebrew Python 3.15.2 breaks asyncio's thread pool; pin a known-good version
     strategy:
       fail-fast: false
       matrix:
